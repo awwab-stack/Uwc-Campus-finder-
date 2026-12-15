@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which UWC is right for you?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f1;color:#18221f;font:16px/1.5 Arial,sans-serif}
+main{max-width:720px;margin:48px auto;padding:20px}.top{font-size:12px;letter-spacing:2px;color:#537067;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:12px 0}p{color:#66716b}
+.panel{background:white;border:1px solid #e1e5df;border-radius:16px;padding:26px;margin-top:24px}
+.progress{height:5px;background:#e7ebe5;border-radius:9px;margin:18px 0}.bar{height:100%;width:0;background:#23634e;border-radius:9px;transition:width .2s}
+.qnum{font-size:12px;color:#688078;text-transform:uppercase;letter-spacing:1px}
+h2{font-size:23px;margin:10px 0 20px}
+.answers{display:grid;gap:10px}.answers button,.restart{border:1px solid #d9e1db;background:#fafbf9;padding:15px;text-align:left;border-radius:10px;cursor:pointer;font-size:16px;color:#18221f}
+.answers button:hover{background:#eaf3ed;border-color:#23634e}
+button:focus-visible{outline:3px solid #76a892}
+.result img{width:100%;height:260px;object-fit:cover;border-radius:12px;background:#dbe4dc}
+.result h2{font-size:28px;margin-bottom:4px}.location{color:#23634e;font-weight:bold}
+.restart{background:#23634e;color:white;text-align:center;margin-top:18px;border-color:#23634e}
+.small{font-size:12px;color:#8a938e;margin-top:20px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="top">UWC campus finder · 18 schools</div>
+<h1>Which UWC is<br>right for you?</h1>
+<p>Answer a few quick questions. Think of it as a campus-vibe match, not an admissions prediction.</p>
+<section class="panel" id="quiz">
+<div class="qnum" id="qnum">Question 1 of 8</div><div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="question"></h2><div class="answers" id="answers"></div>
+</section>
+<section class="panel result hidden" id="result"></section>
+<p class="small">Unofficial quiz. It matches preferences and campus character; it does not assess admission chances or financial aid. Campus photos are illustrative and loaded from Unsplash.</p>
+</main>
+<script>
+const campuses=[
+{name:"UWC Atlantic",place:"Wales, United Kingdom",tags:["coast","historic","nature","small","europe","adventure"],url:"https://www.uwcatlantic.org/"},
+{name:"Pearson College UWC",place:"Victoria, Canada",tags:["coast","nature","small","northamerica","adventure","outdoors"],url:"https://www.pearsoncollege.ca/"},
+{name:"UWC South East Asia",place:"Singapore",tags:["city","modern","big","asia","sports","busy"],url:"https://www.uwcsea.edu.sg/"},
+{name:"Waterford Kamhlaba UWC",place:"Eswatini",tags:["nature","small","africa","warm","community","adventure"],url:"https://www.waterford.sz/"},
+{name:"UWC-USA",place:"New Mexico, United States",tags:["mountains","nature","small","northamerica","adventure","outdoors"],url:"https://www.uwc-usa.org/"},
+{name:"UWC Adriatic",place:"Duino, Italy",tags:["coast","historic","small","europe","culture","warm"],url:"https://www.uwcad.it/"},
+{name:"Li Po Chun UWC",place:"Hong Kong",tags:["city","modern","small","asia","culture","busy"],url:"https://www.lpcuwc.edu.hk/"},
+{name:"UWC Red Cross Nordic",place:"Flekke, Norway",tags:["mountains","nature","small","europe","outdoors","community"],url:"https://www.uwcrcn.org/"},
+{name:"UWC Mahindra College",place:"Pune, India",tags:["mountains","nature","small","asia","adventure","outdoors"],url:"https://www.uwcmahindracollege.org/"},
+{name:"UWC Costa Rica",place:"Santa Ana, Costa Rica",tags:["warm","nature","small","northamerica","adventure","community"],url:"https://www.uwccostarica.org/"},
+{name:"UWC Mostar",place:"Mostar, Bosnia and Herzegovina",tags:["historic","city","small","europe","culture","community"],url:"https://uwcmostar.org/"},
+{name:"UWC Maastricht",place:"Maastricht, Netherlands",tags:["city","modern","big","europe","culture","busy"],url:"https://www.uwcmaastricht.nl/"},
+{name:"UWC Robert Bosch College",place:"Freiburg, Germany",tags:["mountains","nature","small","europe","modern","outdoors"],url:"https://www.uwcrobertboschcollege.de/"},
+{name:"UWC Dilijan",place:"Dilijan, Armenia",tags:["mountains","nature","small","europe","modern","outdoors"],url:"https://www.uwcdilijan.org/"},
+{name:"UWC Changshu China",place:"Changshu, China",tags:["modern","big","asia","city","busy","technology"],url:"https://www.uwcchangshu.cn/"},
+{name:"UWC Thailand",place:"Phuket, Thailand",tags:["warm","nature","modern","asia","sports","outdoors"],url:"https://www.uwcthailand.ac.th/"},
+{name:"UWC ISAK Japan",place:"Karuizawa, Japan",tags:["mountains","nature","small","asia","community","modern"],url:"https://uwcisak.jp/"},
+{name:"UWC East Africa",place:"Moshi & Arusha, Tanzania",tags:["warm","nature","africa","big","adventure","outdoors"],url:"https://www.uwcea.org/"}
+];
+const qs=[
+{q:"Your dream campus setting?",a:[["By the sea or a lake",["coast"]],["Mountains, forests, and fresh air",["mountains","nature"]],["A lively city nearby",["city","busy"]],["Warm weather and tropical nature",["warm","nature"]]]},
+{q:"What kind of campus atmosphere sounds best?",a:[["Close-knit, small community",["small","community"]],["Big, energetic and full of options",["big","busy"]],["A balance of calm and activity",["modern","community"]]]},
+{q:"What do you want to explore outside class?",a:[["Outdoor adventures and nature",["adventure","outdoors","nature"]],["Arts, culture, and local history",["culture","historic"]],["Sports, events, and a busy social scene",["sports","busy"]],["Technology, ideas, and innovation",["technology","modern"]]]},
+{q:"Which regional experience interests you most?",a:[["Asia-Pacific",["asia"]],["Europe and its cultures",["europe"]],["Africa and its communities",["africa"]],["North or Central America",["northamerica"]]]},
+{q:"Your ideal pace?",a:[["Quiet, reflective, and focused",["nature","small"]],["Fast-paced with lots happening",["city","busy","big"]],["Active, outdoorsy, and adventurous",["adventure","outdoors"]]]},
+{q:"What climate would you choose?",a:[["Cool, crisp seasons",["mountains","europe"]],["Mild coastal weather",["coast"]],["Warm or tropical",["warm"]],["I can adapt—culture matters more",["culture","community"]]]},
+{q:"How do you picture your community?",a:[["Everyone knows each other; strong bonds",["small","community"]],["International, diverse, and bustling",["big","busy","city"]],["Connected through nature and shared activities",["nature","outdoors"]]]},
+{q:"Pick the feeling you want your UWC years to have:",a:[["A bold adventure",["adventure","outdoors"]],["A cultural journey",["culture","historic"]],["A modern, global experience",["modern","city","asia"]],["A peaceful place to grow",["nature","small","community"]]]}
+];
+let step=0,score=Array(campuses.length).fill(0);
+function render(){document.getElementById("qnum").textContent=`Question ${step+1} of ${qs.length}`;document.getElementById("bar").style.width=(step/qs.length*100)+"%";document.getElementById("question").textContent=qs[step].q;let box=document.getElementById("answers");box.innerHTML="";qs[step].a.forEach(([label,tags])=>{let b=document.createElement("button");b.textContent=label;b.onclick=()=>{campuses.forEach((c,i)=>tags.forEach(t=>{if(c.tags.includes(t))score[i]++}));step++;step<qs.length?render():showResult()};box.appendChild(b)})}
+function showResult(){let best=Math.max(...score),winners=campuses.filter((c,i)=>score[i]===best);let c=winners[0];document.getElementById("quiz").classList.add("hidden");let r=document.getElementById("result");r.classList.remove("hidden");r.innerHTML=`<div class="qnum">Your campus match</div><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="Illustrative campus and school setting"><h2>${c.name}</h2><div class="location">${c.place}</div><p>${winners.length>1?"You have a tie between a few campuses; this is one strong match. ":""}Based on your answers, this campus's overall setting and vibe may suit you. Explore its official site to see the real campus and programmes.</p><a href="${c.url}" target="_blank" rel="noopener">Visit official campus website ↗</a><button class="restart" onclick="restart()">Try again</button>`;document.getElementById("bar").style.width="100%"}
+function restart(){step=0;score=Array(campuses.length).fill(0);document.getElementById("result").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");render()}
+render();
+</script>
+</body></html>
