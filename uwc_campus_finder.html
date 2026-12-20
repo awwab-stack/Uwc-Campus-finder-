@@ -91,6 +91,8 @@ body.dark-mode .campus-link{color:#c2d4c1;border-color:#596b5a}
 body.dark-mode .theme-toggle{background:#222d26;color:#e7d8a7;border-color:#405044}
 @media(max-width:520px){.theme-toggle{top:14px;right:14px;width:40px;height:40px}}
 
+
+.other-matches{margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}.other-matches ul{padding-left:20px;color:var(--muted);line-height:1.8}.photo-unavailable{display:none!important}body.dark-mode .other-matches{border-color:var(--line)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -119,110 +121,108 @@ body.dark-mode .theme-toggle{background:#222d26;color:#e7d8a7;border-color:#4050
 <div class="review-heading"><h2>Community reviews</h2><span id="reviewCount"></span></div>
 <div id="reviewsList"><p>Loading reviews…</p></div>
 </section>
-<p class="small">Unofficial quiz. It matches preferences and campus character; it does not assess admission chances or financial aid. Campus photos are illustrative and loaded from Unsplash.</p>
+<p class="small">Unofficial quiz. It matches preferences and campus character; it does not assess admission chances or financial aid. Campus photos link to external campus and UWC-related sources; image availability may vary by source.</p>
 </main>
 <script>
+const supabaseClient = window.supabase.createClient("https://tdjlzjmvlivqknzcgvhf.supabase.co","sb_publishable_1IUXj8cmL15gVt8tDTDiow_c2sBasBn");
 const campuses=[
-{name:"UWC Atlantic",place:"Wales, United Kingdom",tags:["coast","historic","nature","small","europe","adventure"],url:"https://www.uwcatlantic.org/",image:"https://images.prismic.io/uwc-atlantic/6582f170531ac2845a26d113_8afe663e3a0b6035b26be5bea95128dd.jpeg?auto=format%2Ccompress&fit=max&w=1600"},
-{name:"Pearson College UWC",place:"Victoria, Canada",tags:["coast","nature","small","northamerica","adventure","outdoors"],url:"https://www.pearsoncollege.ca/",image:"https://upload.wikimedia.org/wikipedia/commons/b/b3/Floating_Building%2C_Pearson_UWC.jpg"},
-{name:"UWC South East Asia",place:"Singapore",tags:["city","modern","big","asia","sports","busy"],url:"https://www.uwcsea.edu.sg/",image:"https://static1.straitstimes.com.sg/s3fs-public/articles/2018/01/22/jk-uwc-220118.jpg?VersionId=V38tXzbaPD5_mIFmHg2Eaz.iyRVMIuS0"},
-{name:"Waterford Kamhlaba UWC",place:"Eswatini",tags:["nature","small","africa","warm","community","adventure"],url:"https://www.waterford.sz/",image:"https://www.waterford.sz/about/campus/Campus.jpg"},
-{name:"UWC-USA",place:"New Mexico, United States",tags:["mountains","nature","small","northamerica","adventure","outdoors"],url:"https://www.uwc-usa.org/",image:"https://www.unitedworldwide.co/uploads/1/3/0/8/130843894/uwcusa-campus-view-2-e1552924297223_orig.jpg"},
-{name:"UWC Adriatic",place:"Duino, Italy",tags:["coast","historic","small","europe","culture","warm"],url:"https://www.uwcad.it/",image:"https://www.internationalschoolsearch.com/listings/internationalschools/10530p2T.jpg"},
-{name:"Li Po Chun UWC",place:"Hong Kong",tags:["city","modern","small","asia","culture","busy"],url:"https://www.lpcuwc.edu.hk/",image:"https://static.wixstatic.com/media/b02972_c06ca2ed055644b0845af43b18d85e0a~mv2.jpg/v1/fill/w_1920%2Ch_1280%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/b02972_c06ca2ed055644b0845af43b18d85e0a~mv2.jpg"},
-{name:"UWC Red Cross Nordic",place:"Flekke, Norway",tags:["mountains","nature","small","europe","outdoors","community"],url:"https://www.uwcrcn.org/",image:"https://upload.wikimedia.org/wikipedia/commons/6/6e/UWCRCN_K%2C_A%2C_E_Buildings.jpg"},
-{name:"UWC Mahindra College",place:"Pune, India",tags:["mountains","nature","small","asia","adventure","outdoors"],url:"https://www.uwcmahindracollege.org/",image:"https://www.uwcmahindracollege.org/wp-content/uploads/Campus-Hero-02.jpg"},
-{name:"UWC Costa Rica",place:"Santa Ana, Costa Rica",tags:["warm","nature","small","northamerica","adventure","community"],url:"https://www.uwccostarica.org/",image:"https://d1qqtien6gys07.cloudfront.net/wp-content/uploads/2024/07/UWC_Costa_Rica.jpg"},
-{name:"UWC Mostar",place:"Mostar, Bosnia and Herzegovina",tags:["historic","city","small","europe","culture","community"],url:"https://uwcmostar.org/",image:"https://www.gettyimages.com/"},
-{name:"UWC Maastricht",place:"Maastricht, Netherlands",tags:["city","modern","big","europe","culture","busy"],url:"https://www.uwcmaastricht.nl/",image:"https://www.teacherhorizons.com/static/mediav2/schools/3639/images/503368_main.jpg"},
-{name:"UWC Robert Bosch College",place:"Freiburg, Germany",tags:["mountains","nature","small","europe","modern","outdoors"],url:"https://www.uwcrobertboschcollege.de/",image:"https://cdn.schafferer.de/gastro/chameleon/mediapool/thumbs/4/aa/Robert_Bosch_College_2016_003_1200x675-ID30065-106fcc8039accaf748dfd37f6213aae0.webp"},
-{name:"UWC Dilijan",place:"Dilijan, Armenia",tags:["mountains","nature","small","europe","modern","outdoors"],url:"https://www.uwcdilijan.org/",image:"https://itel.am/datas/znews/big_/2026/03/24/69c247b046b3d1.29086416.jpg"},
-{name:"UWC Changshu China",place:"Changshu, China",tags:["modern","big","asia","city","busy","technology"],url:"https://www.uwcchangshu.cn/",image:"https://www.uwcchina.org/uploadfile/20210831/6376602648166010432994214.jpg"},
-{name:"UWC Thailand",place:"Phuket, Thailand",tags:["warm","nature","modern","asia","sports","outdoors"],url:"https://www.uwcthailand.ac.th/",image:"https://www.goodschoolsguide.co.uk/img/paths/media/photos/501253/501253-1758867895.jpg/8960099c4ef32d77ba8cc2715fb9e897.jpg"},
-{name:"UWC ISAK Japan",place:"Karuizawa, Japan",tags:["mountains","nature","small","asia","community","modern"],url:"https://uwcisak.jp/",image:"https://uwcisak.jp/wpdata/wp-content/uploads/2023/05/campus-gallery-4.jpg"},
-{name:"UWC East Africa",place:"Moshi & Arusha, Tanzania",tags:["warm","nature","africa","big","adventure","outdoors"],url:"https://www.uwcea.org/",image:"https://www.teacherhorizons.com/static/mediav2/schools/2663/images/841634_main.jpg"}
+{name:"UWC Atlantic",place:"Wales, United Kingdom",tags:["coast","historic","nature","small","europe","adventure","castle","marine","systems_change","experiential","coastal_wales"],url:"https://www.uwcatlantic.org/",image:"https://na.uwc.org/wp-content/uploads/sites/58/2024/12/ac.jpg"},
+{name:"Pearson College UWC",place:"Victoria, Canada",tags:["coast","nature","small","northamerica","adventure","outdoors","marine","ocean_conservation","indigenous_learning","coastal_forest","field_learning"],url:"https://www.pearsoncollege.ca/",image:"https://upload.wikimedia.org/wikipedia/commons/b/b3/Floating_Building%2C_Pearson_UWC.jpg"},
+{name:"UWC South East Asia",place:"Singapore",tags:["city","modern","big","asia","sports","busy","singapore","global_hub","multi_campus","large_community","urban_service","advanced_facilities"],url:"https://www.uwcsea.edu.sg/",image:"https://p2.itc.cn/q_70/images03/20221216/ca71e6bb219743d988ea21b2c348158c.png"},
+{name:"Waterford Kamhlaba UWC",place:"Eswatini",tags:["nature","small","africa","warm","community","adventure","eswatini","southern_africa","social_justice","progressive_history","community_service"],url:"https://www.waterford.sz/",image:"https://www.waterford.sz/about/campus/Campus.jpg"},
+{name:"UWC-USA",place:"New Mexico, United States",tags:["mountains","nature","small","northamerica","adventure","outdoors","montezuma","new_mexico","experiential","leadership","outdoor_challenge","mountain_setting"],url:"https://www.uwc-usa.org/",image:"https://www.unitedworldwide.co/uploads/1/3/0/8/130843894/uwcusa-campus-view-2-e1552924297223_orig.jpg"},
+{name:"UWC Adriatic",place:"Duino, Italy",tags:["coast","historic","small","europe","culture","warm","duino","italy","mediterranean","arts_culture","languages","coastal_heritage"],url:"https://www.uwcad.it/",image:"https://media.tatler.com/photos/646b5055d0f3bde1bff10811/3%3A2/w_1002%2Ch_668%2Cc_limit/Castello%20e%20panorama.jpg"},
+{name:"Li Po Chun UWC",place:"Hong Kong",tags:["city","modern","small","asia","culture","busy","hong_kong","chinese_culture","hiking","community_service","regional_culture"],url:"https://www.lpcuwc.edu.hk/",image:"https://static.wixstatic.com/media/7d72e8_119bdfc2d6df4f36b22cac6e06c787e1~mv2.jpeg/v1/fill/w_474%2Ch_474%2Cfp_0.50_0.50%2Cq_90%2Cenc_auto/7d72e8_119bdfc2d6df4f36b22cac6e06c787e1~mv2.jpeg"},
+{name:"UWC Red Cross Nordic",place:"Flekke, Norway",tags:["mountains","nature","small","europe","outdoors","community","norway","fjord","peacebuilding","humanitarian","refugee_support","nordic"],url:"https://www.uwcrcn.org/",image:"https://upload.wikimedia.org/wikipedia/commons/6/6e/UWCRCN_K%2C_A%2C_E_Buildings.jpg"},
+{name:"UWC Mahindra College",place:"Pune, India",tags:["mountains","nature","small","asia","adventure","outdoors","pune","india","rural_hills","sustainability","social_justice","experiential"],url:"https://www.uwcmahindracollege.org/",image:"https://www.uwcmahindracollege.org/wp-content/uploads/Campus-Hero-02.jpg"},
+{name:"UWC Costa Rica",place:"Santa Ana, Costa Rica",tags:["warm","nature","small","northamerica","adventure","community","biodiversity","tropical","latin_america","environmental_service","community_service"],url:"https://www.uwccostarica.org/",image:"https://d1qqtien6gys07.cloudfront.net/wp-content/uploads/2024/07/UWC_Costa_Rica.jpg"},
+{name:"UWC Mostar",place:"Mostar, Bosnia and Herzegovina",tags:["historic","city","small","europe","culture","community","mostar","bosnia","peacebuilding","post_conflict_dialogue","multicultural_city"],url:"https://uwcmostar.org/",image:"https://www.gettyimages.com/"},
+{name:"UWC Maastricht",place:"Maastricht, Netherlands",tags:["city","modern","big","europe","culture","busy","maastricht","netherlands","urban","service_learning","large_community","multilingual"],url:"https://www.uwcmaastricht.nl/",image:"https://www.teacherhorizons.com/static/mediav2/schools/3639/images/503368_main.jpg"},
+{name:"UWC Robert Bosch College",place:"Freiburg, Germany",tags:["mountains","nature","small","europe","modern","outdoors","freiburg","germany","sustainability","environmental_action","social_justice","eco_campus"],url:"https://www.uwcrobertboschcollege.de/",image:"https://cdn.schafferer.de/gastro/chameleon/mediapool/thumbs/4/aa/Robert_Bosch_College_2016_003_1200x675-ID30065-106fcc8039accaf748dfd37f6213aae0.webp"},
+{name:"UWC Dilijan",place:"Dilijan, Armenia",tags:["mountains","nature","small","europe","modern","outdoors","armenia","dilijan","peacebuilding","regional_development","mountain_setting","sustainability"],url:"https://www.uwcdilijan.org/",image:"https://storage.googleapis.com/borderless-so.appspot.com/posts/an-ordinary-guy-from-armenia-going-to-uwc-dilijan-and-beyond/cm1dpjnbp000908lh5jq4cqjn.jpg"},
+{name:"UWC Changshu China",place:"Changshu, China",tags:["modern","big","asia","city","busy","technology","changshu","china","innovation","entrepreneurship","modern_campus"],url:"https://www.uwcchangshu.cn/",image:"https://www.uwcchina.org/uploadfile/20210831/6376602648166010432994214.jpg"},
+{name:"UWC Thailand",place:"Phuket, Thailand",tags:["warm","nature","modern","asia","sports","outdoors","phuket","thailand","tropical","wellbeing","biodiversity"],url:"https://www.uwcthailand.ac.th/",image:"https://upload.wikimedia.org/wikipedia/commons/d/d4/United_World_College_Thailand.jpg"},
+{name:"UWC ISAK Japan",place:"Karuizawa, Japan",tags:["mountains","nature","small","asia","community","modern","karuizawa","japan","leadership","design_innovation","japanese_culture","mountain_setting"],url:"https://uwcisak.jp/",image:"https://uwcisak.jp/wpdata/wp-content/uploads/2023/05/campus-gallery-4.jpg"},
+{name:"UWC East Africa",place:"Moshi & Arusha, Tanzania",tags:["warm","nature","africa","big","adventure","outdoors","tanzania","kilimanjaro","wildlife","outdoor_education","community_service","two_campuses"],url:"https://www.uwcea.org/",image:"https://www.uwcea.org/wp-content/uploads/2020/11/Admissions_A.jpg"}
 ];
 const questionBank={
-q1:{q:"What makes a school day feel genuinely worthwhile to you?",a:[
-{label:"A conversation that changes how I see something",tags:["culture","community"],next:"q2_ideas"},
-{label:"Making or building something with other people",tags:["technology","modern","community"],next:"q2_build"},
-{label:"Doing something that matters beyond the classroom",tags:["adventure","outdoors","community"],next:"q2_impact"},
-{label:"Having room to follow a question wherever it leads",tags:["modern","small","nature"],next:"q2_independent"}]},
-q2_ideas:{q:"You have a free afternoon. Which possibility pulls you in?",a:[
-{label:"A debate, discussion, or cultural event",tags:["culture","historic","city"],next:"q3"},
-{label:"Exploring a town and finding its stories",tags:["culture","historic","europe"],next:"q3"},
-{label:"A creative project with people from different backgrounds",tags:["community","modern","big"],next:"q3"}]},
-q2_build:{q:"Which kind of project would you most enjoy being part of?",a:[
-{label:"Designing a solution to a real-world problem",tags:["technology","modern","community"],next:"q3"},
-{label:"Putting on a performance, exhibition, or event",tags:["culture","busy","city"],next:"q3"},
-{label:"Building something practical with a small team",tags:["small","community","outdoors"],next:"q3"}]},
-q2_impact:{q:"What kind of contribution feels most meaningful?",a:[
-{label:"Working with a local community over time",tags:["community","africa","warm"],next:"q3"},
-{label:"Protecting the environment and learning outdoors",tags:["nature","outdoors","adventure"],next:"q3"},
-{label:"Bringing people together around an issue",tags:["culture","big","busy"],next:"q3"}]},
-q2_independent:{q:"What helps you do your best learning?",a:[
-{label:"Quiet time to think deeply",tags:["nature","small","mountains"],next:"q3"},
-{label:"Being surrounded by curious, ambitious people",tags:["big","busy","city"],next:"q3"},
-{label:"Trying things, making mistakes, and learning by doing",tags:["adventure","outdoors","modern"],next:"q3"}]},
-q3:{q:"When something is difficult, what kind of environment helps you keep going?",a:[
-{label:"A close community where people notice and support each other",tags:["small","community"],next:"q4_people"},
-{label:"A place that pushes me to take initiative",tags:["adventure","modern","outdoors"],next:"q4_initiative"},
-{label:"A lively mix of people and perspectives",tags:["big","busy","city","culture"],next:"q4_mix"},
-{label:"Space and calm to work things out for myself",tags:["nature","small","mountains"],next:"q4_calm"}]},
-q4_people:{q:"What would you hope your house or campus community feels like?",a:[
-{label:"A family of people who look out for one another",tags:["small","community"],next:"q5"},
-{label:"A close team that takes on projects together",tags:["community","adventure"],next:"q5"},
-{label:"A place where different cultures meet naturally",tags:["culture","big","community"],next:"q5"}]},
-q4_initiative:{q:"Which opportunity would you be most excited to try?",a:[
-{label:"An expedition or outdoor challenge",tags:["adventure","outdoors","mountains"],next:"q5"},
-{label:"Starting a project from an idea of my own",tags:["modern","technology","small"],next:"q5"},
-{label:"Taking responsibility in a community initiative",tags:["community","africa","warm"],next:"q5"}]},
-q4_mix:{q:"What kind of energy would you like around you?",a:[
-{label:"A busy international environment with lots happening",tags:["big","busy","city"],next:"q5"},
-{label:"A blend of traditions, languages, and local culture",tags:["culture","historic","asia"],next:"q5"},
-{label:"A lively campus that still feels connected",tags:["community","modern","small"],next:"q5"}]},
-q4_calm:{q:"Where do you imagine feeling most at home?",a:[
-{label:"Somewhere surrounded by mountains or forest",tags:["mountains","nature","outdoors"],next:"q5"},
-{label:"A peaceful place near the sea or a lake",tags:["coast","nature"],next:"q5"},
-{label:"A smaller campus with a strong sense of belonging",tags:["small","community"],next:"q5"}]},
-q5:{q:"Picture an ordinary Sunday. Which setting would make you happiest?",a:[
-{label:"A coastline, water, and open skies",tags:["coast"],next:"q6_coast"},
-{label:"Green hills, mountains, and walking trails",tags:["mountains","nature","outdoors"],next:"q6_highlands"},
-{label:"A city full of food, art, and things to discover",tags:["city","busy","culture"],next:"q6_city"},
-{label:"Warm weather and a close connection to nature",tags:["warm","nature"],next:"q6_tropical"}]},
-q6_coast:{q:"What would you want that coastal setting to bring to your life?",a:[
-{label:"Water-based activities and environmental learning",tags:["coast","adventure","outdoors"],next:"q7"},
-{label:"A calm place to think and recharge",tags:["coast","small","nature"],next:"q7"},
-{label:"A community shaped by its relationship with the sea",tags:["coast","community"],next:"q7"}]},
-q6_highlands:{q:"What appeals to you most about a mountain setting?",a:[
-{label:"Outdoor challenges and exploring nature",tags:["mountains","adventure","outdoors"],next:"q7"},
-{label:"A quieter campus with room to focus",tags:["mountains","small","nature"],next:"q7"},
-{label:"A close community in a distinctive place",tags:["mountains","community","small"],next:"q7"}]},
-q6_city:{q:"What would you most want from being near a city?",a:[
-{label:"Museums, culture, and local history",tags:["city","culture","historic"],next:"q7"},
-{label:"New people, events, and a fast-moving atmosphere",tags:["city","big","busy"],next:"q7"},
-{label:"Opportunities to connect school projects to the wider world",tags:["city","modern","technology"],next:"q7"}]},
-q6_tropical:{q:"What kind of warm-climate experience sounds right?",a:[
-{label:"Nature, biodiversity, and outdoor learning",tags:["warm","nature","outdoors"],next:"q7"},
-{label:"Community life and meaningful local connections",tags:["warm","community","africa"],next:"q7"},
-{label:"An active campus with sport and adventure",tags:["warm","sports","adventure"],next:"q7"}]},
-q7:{q:"Which part of living in another country would excite you most?",a:[
-{label:"Learning a language and becoming part of local life",tags:["culture","community"],next:"q8"},
-{label:"Discovering a completely different landscape",tags:["nature","adventure"],next:"q8"},
-{label:"Being in a global hub with many perspectives",tags:["city","big","asia"],next:"q8"},
-{label:"Understanding history and how communities have changed",tags:["historic","culture","europe"],next:"q8"}]},
-q8:{q:"What balance would suit you best outside lessons?",a:[
-{label:"A full calendar: clubs, sport, events, and people",tags:["busy","sports","big"],next:"q9"},
-{label:"A few deep commitments and time to pursue them",tags:["small","nature","modern"],next:"q9"},
-{label:"Outdoor activities and shared adventures",tags:["outdoors","adventure","nature"],next:"q9"},
-{label:"Creative, cultural, and community activities",tags:["culture","community","city"],next:"q9"}]},
-q9:{q:"At the end of two years, what would you most hope to say?",a:[
-{label:"I became more courageous and independent",tags:["adventure","modern","outdoors"],next:null},
-{label:"I found people and perspectives that changed me",tags:["community","culture","big"],next:null},
-{label:"I learned to live thoughtfully and sustainably",tags:["nature","outdoors","small"],next:null},
-{label:"I built ideas into things that made a difference",tags:["technology","community","modern"],next:null}]}
+q1:{q:"What kind of learning makes you lose track of time?",a:[
+{label:"Taking an idea apart, debating it, and seeing it differently",tags:["dialogue","arts_culture","multicultural_city"],next:"q2_ideas"},
+{label:"Designing, testing, or building something that could work in real life",tags:["innovation","technology","design_innovation","entrepreneurship"],next:"q2_build"},
+{label:"Working alongside people on a problem that affects their community",tags:["community_service","social_justice","environmental_service","humanitarian"],next:"q2_impact"},
+{label:"Learning by doing: outdoors, through challenge, and reflection",tags:["experiential","outdoor_education","field_learning","outdoor_challenge"],next:"q2_outdoors"}]},
+q2_ideas:{q:"Which kind of conversation would you most want to be part of?",a:[
+{label:"How different societies remember history and rebuild trust",tags:["peacebuilding","post_conflict_dialogue","progressive_history"],next:"q3"},
+{label:"How culture, language, and identity shape the way we see the world",tags:["arts_culture","languages","chinese_culture","japanese_culture"],next:"q3"},
+{label:"How people can change systems rather than just treat symptoms",tags:["systems_change","social_justice","innovation"],next:"q3"}]},
+q2_build:{q:"What would you be most excited to create?",a:[
+{label:"A new product, technology, or social enterprise",tags:["entrepreneurship","technology","innovation"],next:"q3"},
+{label:"A practical sustainability project with measurable impact",tags:["sustainability","environmental_action","biodiversity"],next:"q3"},
+{label:"A creative production that brings different voices together",tags:["arts_culture","multicultural_city","languages"],next:"q3"}]},
+q2_impact:{q:"Where would you most like your service to connect?",a:[
+{label:"With a nearby community over the long term",tags:["community_service","local_community","environmental_service"],next:"q3"},
+{label:"With people affected by conflict, displacement, or inequality",tags:["humanitarian","refugee_support","peacebuilding","social_justice"],next:"q3"},
+{label:"With ecosystems, wildlife, and conservation",tags:["biodiversity","ocean_conservation","wildlife","environmental_action"],next:"q3"}]},
+q2_outdoors:{q:"Which outdoor setting genuinely appeals to you?",a:[
+{label:"Coastlines, boats, and learning from the sea",tags:["marine","ocean_conservation","coastal_wales","mediterranean"],next:"q3"},
+{label:"Mountains, forests, and long hikes",tags:["mountain_setting","rural_hills","nordic","field_learning"],next:"q3"},
+{label:"Warm climates, biodiversity, and tropical landscapes",tags:["tropical","biodiversity","wildlife","kilimanjaro"],next:"q3"}]},
+q3:{q:"What scale of school community would help you thrive?",a:[
+{label:"A close-knit residential community where people know each other well",tags:["small","intimate_community"],avoid:["large_community"],next:"q4_people"},
+{label:"A larger, busy community with many clubs and people to meet",tags:["large_community","global_hub","advanced_facilities"],avoid:["intimate_community"],next:"q4_large"},
+{label:"A balance: a close boarding community with access to a wider city or region",tags:["regional_culture","urban","community_service"],next:"q4_balance"}]},
+q4_people:{q:"What would make a small community feel meaningful to you?",a:[
+{label:"Shared responsibility for the environment and daily campus life",tags:["sustainability","eco_campus","environmental_action"],next:"q5"},
+{label:"A strong focus on leadership, self-direction, and trying new things",tags:["leadership","design_innovation","experiential"],next:"q5"},
+{label:"Learning from local people and being involved beyond campus",tags:["local_community","community_service","indigenous_learning"],next:"q5"}]},
+q4_large:{q:"Which part of a larger international school appeals most?",a:[
+{label:"A major international city and its opportunities",tags:["global_hub","singapore","hong_kong","urban"],next:"q5"},
+{label:"A broad programme of sports, arts, and specialist facilities",tags:["advanced_facilities","sports","large_community"],next:"q5"},
+{label:"A multilingual community with lots of different age groups",tags:["multilingual","large_community","global_hub"],next:"q5"}]},
+q4_balance:{q:"What kind of connection to the surrounding area matters most?",a:[
+{label:"A historic town with deep cultural layers",tags:["historic","mostar","duino","maastricht"],next:"q5"},
+{label:"A region where environmental projects are part of everyday life",tags:["biodiversity","sustainability","environmental_service"],next:"q5"},
+{label:"A place where students engage with local issues and communities",tags:["community_service","regional_development","social_justice"],next:"q5"}]},
+q5:{q:"Which location would you be happiest waking up in for two years?",a:[
+{label:"A dramatic coastline or lakeside setting",tags:["coastal_wales","marine","mediterranean","coastal_forest"],next:"q6_coast"},
+{label:"A mountain or forest landscape",tags:["mountain_setting","nordic","rural_hills","montezuma"],next:"q6_mountain"},
+{label:"A city or town where culture is close at hand",tags:["urban","global_hub","multicultural_city","historic"],next:"q6_city"},
+{label:"A warm, tropical environment",tags:["tropical","biodiversity","thailand","latin_america"],next:"q6_tropical"}]},
+q6_coast:{q:"What should a coastal setting add to your experience?",a:[
+{label:"Marine learning, ocean conservation, or water-based activity",tags:["marine","ocean_conservation","field_learning"],next:"q7"},
+{label:"History, architecture, and a strong sense of place",tags:["castle","coastal_heritage","mediterranean","arts_culture"],next:"q7"},
+{label:"A small community surrounded by forests and water",tags:["coastal_forest","intimate_community","local_community"],next:"q7"}]},
+q6_mountain:{q:"What would you want to do with a mountain or forest setting?",a:[
+{label:"Outdoor education, expeditions, and physical challenge",tags:["outdoor_education","outdoor_challenge","nordic","kilimanjaro"],next:"q7"},
+{label:"Explore sustainability and how communities live with nature",tags:["sustainability","eco_campus","rural_hills"],next:"q7"},
+{label:"Study leadership, innovation, and personal growth",tags:["leadership","design_innovation","innovation"],next:"q7"}]},
+q6_city:{q:"What would you most want to explore beyond campus?",a:[
+{label:"A global hub with international connections",tags:["global_hub","singapore","hong_kong"],next:"q7"},
+{label:"History, languages, and dialogue across cultures",tags:["multilingual","arts_culture","peacebuilding","mostar"],next:"q7"},
+{label:"Local service and practical community partnerships",tags:["service_learning","community_service","urban_service"],next:"q7"}]},
+q6_tropical:{q:"What would make a warm-climate campus especially right for you?",a:[
+{label:"Biodiversity, conservation, and environmental projects",tags:["biodiversity","wildlife","environmental_service"],next:"q7"},
+{label:"Sport, wellbeing, and an active campus",tags:["sports","wellbeing","advanced_facilities"],next:"q7"},
+{label:"Community work connected to local needs",tags:["community_service","southern_africa","tanzania"],next:"q7"}]},
+q7:{q:"Which distinctive experience sounds most valuable?",a:[
+{label:"Peacebuilding and understanding a region's complex history",tags:["peacebuilding","post_conflict_dialogue","humanitarian"],next:"q8"},
+{label:"Design thinking, leadership, and student-led initiatives",tags:["leadership","design_innovation","innovation"],next:"q8"},
+{label:"Service learning woven into everyday school life",tags:["service_learning","community_service","urban_service"],next:"q8"},
+{label:"A highly experiential programme that takes learning beyond classrooms",tags:["experiential","systems_change","outdoor_education"],next:"q8"}]},
+q8:{q:"What do you most want your free time to include?",a:[
+{label:"Hiking, expeditions, and outdoor exploration",tags:["outdoor_education","field_learning","mountain_setting"],next:"q9"},
+{label:"Sport, fitness, and an active campus",tags:["sports","wellbeing","advanced_facilities"],next:"q9"},
+{label:"Music, art, theatre, and cultural events",tags:["arts_culture","languages","multicultural_city"],next:"q9"},
+{label:"Building projects and clubs with friends",tags:["innovation","entrepreneurship","leadership"],next:"q9"}]},
+q9:{q:"At the end of your UWC experience, what would feel like the biggest success?",a:[
+{label:"I helped make a lasting difference in a community",tags:["community_service","social_justice","local_community"],next:null},
+{label:"I became a more thoughtful leader and independent thinker",tags:["leadership","design_innovation","intimate_community"],next:null},
+{label:"I understand the world better because I lived somewhere very different",tags:["global_hub","multilingual","regional_culture"],next:null},
+{label:"I learned to turn concern for the planet into real action",tags:["sustainability","biodiversity","environmental_action"],next:null}]}
 };
-let step=0,score=Array(campuses.length).fill(0),currentMatch=null,currentQuestion="q1",path=[];
+const featureLabels={"dialogue":"dialogue and cultural exchange","innovation":"innovation and building ideas","community_service":"community service","experiential":"hands-on learning","peacebuilding":"peacebuilding","social_justice":"social justice","biodiversity":"biodiversity","marine":"marine learning","leadership":"leadership","sustainability":"sustainability","urban":"city access","small":"a close-knit community","large_community":"a larger international community","arts_culture":"arts and culture","outdoor_education":"outdoor education"};
+
+let step=0,score=Array(campuses.length).fill(0),currentMatch=null,currentQuestion="q1",path=[],selectedTags=[];
 function render(){
 const quiz=document.getElementById("quiz"),question=questionBank[currentQuestion];
 quiz.classList.add("is-changing");
@@ -234,7 +234,8 @@ question.a.forEach(option=>{
 const b=document.createElement("button");b.type="button";b.textContent=option.label;
 b.addEventListener("click",()=>{
 b.blur();
-option.tags.forEach(tag=>campuses.forEach((campus,i)=>{if(campus.tags.includes(tag))score[i]+=1.4}));
+selectedTags.push(...option.tags);option.tags.forEach(tag=>{const frequency=campuses.filter(c=>c.tags.includes(tag)).length;const weight=1+Math.log((campuses.length+1)/(frequency+1));campuses.forEach((campus,i)=>{if(campus.tags.includes(tag))score[i]+=weight})});
+(option.avoid||[]).forEach(tag=>{const frequency=campuses.filter(c=>c.tags.includes(tag)).length;const penalty=.65*(1+Math.log((campuses.length+1)/(frequency+1)));campuses.forEach((campus,i)=>{if(campus.tags.includes(tag))score[i]-=penalty})});
 path.push(currentQuestion);step++;
 if(option.next){currentQuestion=option.next;render()}else showResult();
 });
@@ -243,48 +244,53 @@ box.appendChild(b);
 requestAnimationFrame(()=>quiz.classList.remove("is-changing"));
 }
 function showResult(){
-const best=Math.max(...score),winners=campuses.filter((c,i)=>score[i]===best);
-const c=winners[0];currentMatch=c;
-document.getElementById("quiz").classList.add("hidden");
-const r=document.getElementById("result");r.classList.remove("hidden");
-r.innerHTML=`<div class="qnum">YOUR CAMPUS MATCH</div><img src="${c.image}" alt="${c.name} campus"><h2>${c.name}</h2><div class="location">${c.place}</div><p>${winners.length>1?"A few campuses scored closely; this is your strongest match. ":""}Your answers point towards a campus whose setting, community, and opportunities may fit the experience you're looking for. This is a starting point for exploring—not an admissions prediction.</p><a class="campus-link" href="${c.url}" target="_blank" rel="noopener">Explore the campus <span>↗</span></a><button class="restart" onclick="restart()">Take the quiz again</button>`;
-document.getElementById("reviewPanel").classList.remove("hidden");loadReviews();
-document.getElementById("bar").style.width="100%";
+ const ranked=campuses.map((campus,i)=>({campus,score:score[i]})).sort((a,b)=>b.score-a.score);
+ const c=ranked[0].campus;currentMatch=c;
+ document.getElementById("quiz").classList.add("hidden");
+ const r=document.getElementById("result");r.classList.remove("hidden");
+ const matched=[...new Set(selectedTags)].filter(tag=>c.tags.includes(tag));
+ const reasons=matched.slice(0,4).map(tag=>featureLabels[tag]||tag.replaceAll("_"," ")).join(", ");
+ const alternatives=ranked.slice(1,3).map(item=>'<li><strong>'+item.campus.name+'</strong> — '+item.campus.place+'</li>').join("");
+ r.innerHTML='<div class="qnum">YOUR STRONGEST CAMPUS MATCH</div><img id="campusPhoto" src="'+c.image+'" alt="'+c.name+' campus" loading="eager" referrerpolicy="no-referrer"><h2>'+c.name+'</h2><div class="location">'+c.place+'</div><p>Your answers most strongly align with this campus. The overlap in your choices includes '+(reasons||"the campus profile")+'. This is a preference match, not an admissions prediction or a ranking of UWC schools.</p><a class="campus-link" href="'+c.url+'" target="_blank" rel="noopener">Explore the official campus website <span>↗</span></a><div class="other-matches"><p><strong>Also worth exploring</strong></p><ul>'+alternatives+'</ul></div><button class="restart" onclick="restart()">Take the quiz again</button>';
+ const photo=document.getElementById("campusPhoto");
+ photo.addEventListener("error",()=>{photo.classList.add("photo-unavailable");photo.alt="Campus photo unavailable. Use the official campus website link above to view campus images.";photo.removeAttribute("src");},{once:true});
+ document.getElementById("reviewPanel").classList.remove("hidden");loadReviews();
+ document.getElementById("bar").style.width="100%";
 }
 function restart(){
-step=0;score=Array(campuses.length).fill(0);currentMatch=null;currentQuestion="q1";path=[];
+step=0;score=Array(campuses.length).fill(0);currentMatch=null;currentQuestion="q1";path=[];selectedTags=[];
 document.getElementById("result").classList.add("hidden");document.getElementById("reviewPanel").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");render();
 }
 async function loadReviews(){
-const list=document.getElementById("reviewsList"),count=document.getElementById("reviewCount");
-list.innerHTML="<p>Loading reviews…</p>";
-const {data,error}=await supabaseClient.from("campus_reviews").select("id,name,review,campus_name,created_at").order("created_at",{ascending:false}).limit(100);
-if(error){list.textContent="Reviews could not load yet. The database setup may still be pending.";count.textContent="";return}
-count.textContent=data.length+" reviews";
-list.replaceChildren();
-if(!data.length){list.textContent="No reviews yet. Be the first to share your thoughts!";return}
-data.forEach(item=>{
-const card=document.createElement("article");card.className="review-card";
-const name=document.createElement("strong");name.textContent=item.name;
-const campus=document.createElement("div");campus.className="review-campus";campus.textContent="Matched with "+item.campus_name;
-card.append(name,campus);
-if(item.review){const body=document.createElement("p");body.textContent=item.review;card.append(body)}
-const date=document.createElement("div");date.className="review-date";date.textContent=new Date(item.created_at).toLocaleDateString();card.append(date);list.append(card);
-});
+ const list=document.getElementById("reviewsList"),count=document.getElementById("reviewCount");
+ list.innerHTML="<p>Loading reviews…</p>";
+ try{
+  const {data,error}=await supabaseClient.from("campus_reviews").select("id,name,review,campus_name,created_at").order("created_at",{ascending:false}).limit(100);
+  if(error)throw error;
+  count.textContent=data.length+" reviews";list.replaceChildren();
+  if(!data.length){list.textContent="No reviews yet. Be the first to share your thoughts!";return}
+  data.forEach(item=>{
+   const card=document.createElement("article");card.className="review-card";
+   const name=document.createElement("strong");name.textContent=item.name;
+   const campus=document.createElement("div");campus.className="review-campus";campus.textContent="Matched with "+item.campus_name;
+   card.append(name,campus);
+   if(item.review){const body=document.createElement("p");body.textContent=item.review;card.append(body)}
+   const date=document.createElement("div");date.className="review-date";date.textContent=new Date(item.created_at).toLocaleDateString();card.append(date);list.append(card);
+  });
+ }catch(error){console.error("Supabase review load failed:",error);count.textContent="";list.textContent="Reviews could not load: "+(error.message||"check Supabase table access and RLS policies");}
 }
 document.getElementById("reviewForm").addEventListener("submit",async event=>{
-event.preventDefault();
-if(!currentMatch)return;
-const name=document.getElementById("reviewName").value.trim();
-const review=document.getElementById("reviewText").value.trim();
-const status=document.getElementById("reviewStatus"),button=document.getElementById("submitReview");
-if(!name){status.textContent="Please enter your name.";return}
-button.disabled=true;button.textContent="Submitting…";status.textContent="";
-const {error}=await supabaseClient.from("campus_reviews").insert({name,review,campus_name:currentMatch.name});
-button.disabled=false;button.textContent="Submit review";
-if(error){status.textContent="Couldn't submit right now. Please try again later.";return}
-status.textContent="Thanks! Your review is now public.";
-document.getElementById("reviewForm").reset();await loadReviews();
+ event.preventDefault();if(!currentMatch)return;
+ const name=document.getElementById("reviewName").value.trim(),review=document.getElementById("reviewText").value.trim();
+ const status=document.getElementById("reviewStatus"),button=document.getElementById("submitReview");
+ if(!name){status.textContent="Please enter your name.";return}
+ button.disabled=true;button.textContent="Submitting…";status.textContent="";
+ try{
+  const {error}=await supabaseClient.from("campus_reviews").insert({name,review,campus_name:currentMatch.name});
+  if(error)throw error;
+  status.textContent="Thanks! Your review is now public.";document.getElementById("reviewForm").reset();await loadReviews();
+ }catch(error){console.error("Supabase review submit failed:",error);status.textContent="Couldn't submit: "+(error.message||"check Supabase insert permissions");}
+ finally{button.disabled=false;button.textContent="Submit review";}
 });
 
 const themeToggle=document.getElementById("themeToggle");
