@@ -2,7 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which UWC is right for you?</title>
+<title>UWC Campus Finder — Find Your Best-Fit Campus</title>
+<meta name="description" content="Find your best-fit United World Colleges campus. Take a thoughtful quiz, compare all 18 UWC schools, explore campus details and share your match.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://uwccampusfinder.vercel.app/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#254d3b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UWC Campus Finder">
+<meta property="og:title" content="UWC Campus Finder — Find Your Best-Fit Campus">
+<meta property="og:description" content="Discover which of the 18 United World Colleges campuses may suit you. Take the quiz, explore schools and read community reviews.">
+<meta property="og:url" content="https://uwccampusfinder.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="UWC Campus Finder — Find Your Best-Fit Campus">
+<meta name="twitter:description" content="Discover which of the 18 United World Colleges campuses may suit you.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UWC Campus Finder","url":"https://uwccampusfinder.vercel.app/","description":"An independent quiz to help students explore and find a best-fit match among all 18 United World Colleges campuses.","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"en"}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5f1;color:#18221f;font:16px/1.5 Arial,sans-serif}
 main{max-width:720px;margin:48px auto;padding:20px}.top{font-size:12px;letter-spacing:2px;color:#537067;text-transform:uppercase}
@@ -35,7 +49,7 @@ textarea{resize:vertical}
 :root{--forest:#254d3b;--forest-deep:#1c382c;--moss:#71836d;--paper:#f3f1e9;--cream:#fbfaf6;--line:#e5e1d5;--ink:#26352d;--muted:#788078;--clay:#b77a5b}
 body{background:var(--paper);color:var(--ink);font-family:Inter,"Avenir Next",Avenir,system-ui,sans-serif;letter-spacing:-.01em}
 main{max-width:760px;margin:clamp(28px,6vh,64px) auto;padding:24px}
-.top{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:11px;font-weight:700;letter-spacing:2.5px}
+.top{display:flex;align-items:center;gap:11px;color:var(--forest);font-size:11px;font-weight:700;letter-spacing:2.2px}.top:before{display:none}.brand-mark{width:34px;height:34px;flex:none}.top i{font-style:normal;color:var(--moss);font-weight:500;letter-spacing:1.4px}
 .top:before{content:"";display:inline-block;width:27px;height:1px;background:var(--clay)}
 h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-1.8px;font-size:clamp(42px,7vw,64px);line-height:.99;margin:20px 0 14px;color:var(--forest-deep)}
 main>p:not(.small){max-width:520px;font-size:16px;line-height:1.7;color:#70786f}
@@ -99,7 +113,7 @@ body.dark-mode .theme-toggle{background:#222d26;color:#e7d8a7;border-color:#4050
 <body>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span id="themeIcon" aria-hidden="true">☾</span></button>
 <main>
-<div class="top">UWC campus finder · 18 schools</div>
+<div class="top"><svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="UWC Campus Finder globe logo"><circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 24c7-8 23-8 30 0M9 24c7 8 23 8 30 0M24 8.5c-5 5-7 10-7 15.5s2 10.5 7 15.5M24 8.5c5 5 7 10 7 15.5s-2 10.5-7 15.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M5 31c9 7 29 7 38-8" fill="none" stroke="#b77a5b" stroke-width="2" stroke-linecap="round"/><path d="m38 17 5 1-2 5" fill="none" stroke="#b77a5b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>UWC CAMPUS FINDER <i>· 18 CAMPUSES</i></span></div>
 <h1>Which UWC is<br>right for you?</h1>
 <p>A more thoughtful campus match, shaped by the choices you make along the way.</p>
 <section class="panel" id="quiz">
