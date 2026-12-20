@@ -30,6 +30,44 @@ textarea{resize:vertical}
 #reviewStatus{font-size:14px}
 #reviewPanel{margin-bottom:24px}
 .hidden{display:none}
+
+/* UWC-inspired visual refresh */
+:root{--forest:#254d3b;--forest-deep:#1c382c;--moss:#71836d;--paper:#f3f1e9;--cream:#fbfaf6;--line:#e5e1d5;--ink:#26352d;--muted:#788078;--clay:#b77a5b}
+body{background:var(--paper);color:var(--ink);font-family:Inter,"Avenir Next",Avenir,system-ui,sans-serif;letter-spacing:-.01em}
+main{max-width:760px;margin:clamp(28px,6vh,64px) auto;padding:24px}
+.top{display:flex;align-items:center;gap:12px;color:var(--forest);font-size:11px;font-weight:700;letter-spacing:2.5px}
+.top:before{content:"";display:inline-block;width:27px;height:1px;background:var(--clay)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-1.8px;font-size:clamp(42px,7vw,64px);line-height:.99;margin:20px 0 14px;color:var(--forest-deep)}
+main>p:not(.small){max-width:520px;font-size:16px;line-height:1.7;color:#70786f}
+.panel{background:var(--cream);border:1px solid var(--line);border-radius:5px;padding:clamp(22px,5vw,38px);margin-top:30px;box-shadow:0 12px 35px rgba(37,54,42,.035)}
+.progress{height:3px;background:#e9e6dc;border-radius:0;margin:19px 0 27px}
+.bar{background:var(--forest);border-radius:0;transition:width .55s cubic-bezier(.22,.8,.25,1)}
+.qnum{color:var(--moss);font-size:10px;font-weight:700;letter-spacing:2px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.45px;font-size:clamp(24px,4vw,30px);line-height:1.2;margin:12px 0 24px;color:var(--forest-deep)}
+.answers{display:grid;gap:9px}
+.answers button{border:1px solid #e4e2d9;background:#fffdf8;padding:16px 18px;text-align:left;border-radius:3px;cursor:pointer;font:500 15px/1.45 inherit;color:var(--ink);transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.answers button:hover{background:#f0f2e9;border-color:#9ba994;transform:translateY(-2px);box-shadow:0 5px 14px rgba(37,54,42,.06)}
+.answers button:active{transform:translateY(0)}
+button:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+#quiz{transition:opacity .2s ease,transform .2s ease}
+#quiz.is-changing{opacity:.35;transform:translateY(5px)}
+.result img{width:100%;height:clamp(210px,38vw,310px);object-fit:cover;border-radius:2px;background:#e4e6dc;margin:18px 0}
+.result h2{font-size:clamp(30px,5vw,40px);margin:5px 0 4px}
+.location{color:var(--moss);font-weight:650;font-size:14px}
+.result p{line-height:1.75;color:#69736a}
+.campus-link{display:inline-flex;gap:18px;align-items:center;color:var(--forest);font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #b9c3b5;padding:8px 0}
+.campus-link span{color:var(--clay)}
+.restart{display:block;width:100%;background:var(--forest);color:#fff;text-align:center;margin-top:22px;border:1px solid var(--forest);border-radius:2px;padding:14px 18px;font:600 14px inherit;transition:background .2s ease,transform .2s ease}
+.restart:hover{background:var(--forest-deep);transform:translateY(-1px)}
+.small{font-size:11px;color:#92958c;margin-top:24px;line-height:1.7}
+label{color:var(--forest);font-size:13px}
+input,textarea{border:1px solid var(--line);border-radius:2px;background:#fffdf8}
+.review-heading h2{font-size:23px}
+.review-campus{color:var(--moss)}
+.hidden{display:none}
+@media(max-width:520px){main{margin:20px auto;padding:18px}.panel{margin-top:22px}.answers button{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -37,9 +75,9 @@ textarea{resize:vertical}
 <main>
 <div class="top">UWC campus finder · 18 schools</div>
 <h1>Which UWC is<br>right for you?</h1>
-<p>Answer a few quick questions. Think of it as a campus-vibe match, not an admissions prediction.</p>
+<p>A more thoughtful campus match, shaped by the choices you make along the way.</p>
 <section class="panel" id="quiz">
-<div class="qnum" id="qnum">Question 1 of 8</div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="qnum" id="qnum">01 / 09 · YOUR JOURNEY</div><div class="progress"><div class="bar" id="bar"></div></div>
 <h2 id="question"></h2><div class="answers" id="answers"></div>
 </section>
 <section class="panel result hidden" id="result"></section>
@@ -80,31 +118,119 @@ const campuses=[
 {name:"UWC ISAK Japan",place:"Karuizawa, Japan",tags:["mountains","nature","small","asia","community","modern"],url:"https://uwcisak.jp/",image:"https://uwcisak.jp/wpdata/wp-content/uploads/2023/05/campus-gallery-4.jpg"},
 {name:"UWC East Africa",place:"Moshi & Arusha, Tanzania",tags:["warm","nature","africa","big","adventure","outdoors"],url:"https://www.uwcea.org/",image:"https://www.teacherhorizons.com/static/mediav2/schools/2663/images/841634_main.jpg"}
 ];
-const qs=[
-{q:"Your dream campus setting?",a:[["By the sea or a lake",["coast"]],["Mountains, forests, and fresh air",["mountains","nature"]],["A lively city nearby",["city","busy"]],["Warm weather and tropical nature",["warm","nature"]]]},
-{q:"What kind of campus atmosphere sounds best?",a:[["Close-knit, small community",["small","community"]],["Big, energetic and full of options",["big","busy"]],["A balance of calm and activity",["modern","community"]]]},
-{q:"What do you want to explore outside class?",a:[["Outdoor adventures and nature",["adventure","outdoors","nature"]],["Arts, culture, and local history",["culture","historic"]],["Sports, events, and a busy social scene",["sports","busy"]],["Technology, ideas, and innovation",["technology","modern"]]]},
-{q:"Which regional experience interests you most?",a:[["Asia-Pacific",["asia"]],["Europe and its cultures",["europe"]],["Africa and its communities",["africa"]],["North or Central America",["northamerica"]]]},
-{q:"Your ideal pace?",a:[["Quiet, reflective, and focused",["nature","small"]],["Fast-paced with lots happening",["city","busy","big"]],["Active, outdoorsy, and adventurous",["adventure","outdoors"]]]},
-{q:"What climate would you choose?",a:[["Cool, crisp seasons",["mountains","europe"]],["Mild coastal weather",["coast"]],["Warm or tropical",["warm"]],["I can adapt—culture matters more",["culture","community"]]]},
-{q:"How do you picture your community?",a:[["Everyone knows each other; strong bonds",["small","community"]],["International, diverse, and bustling",["big","busy","city"]],["Connected through nature and shared activities",["nature","outdoors"]]]},
-{q:"Pick the feeling you want your UWC years to have:",a:[["A bold adventure",["adventure","outdoors"]],["A cultural journey",["culture","historic"]],["A modern, global experience",["modern","city","asia"]],["A peaceful place to grow",["nature","small","community"]]]}
-];
-const supabaseClient = window.supabase.createClient(
- "https://tdjlzjmvlivqknzcgvhf.supabase.co",
- "sb_publishable_1IUXj8cmL15gVt8tDTDiow_c2sBasBn"
-);
-let step=0,score=Array(campuses.length).fill(0),currentMatch=null;
-function render(){document.getElementById("qnum").textContent=`Question ${step+1} of ${qs.length}`;document.getElementById("bar").style.width=(step/qs.length*100)+"%";document.getElementById("question").textContent=qs[step].q;let box=document.getElementById("answers");box.innerHTML="";qs[step].a.forEach(([label,tags])=>{let b=document.createElement("button");b.textContent=label;b.onclick=()=>{campuses.forEach((c,i)=>tags.forEach(t=>{if(c.tags.includes(t))score[i]++}));step++;step<qs.length?render():showResult()};box.appendChild(b)})}
+const questionBank={
+q1:{q:"What makes a school day feel genuinely worthwhile to you?",a:[
+{label:"A conversation that changes how I see something",tags:["culture","community"],next:"q2_ideas"},
+{label:"Making or building something with other people",tags:["technology","modern","community"],next:"q2_build"},
+{label:"Doing something that matters beyond the classroom",tags:["adventure","outdoors","community"],next:"q2_impact"},
+{label:"Having room to follow a question wherever it leads",tags:["modern","small","nature"],next:"q2_independent"}]},
+q2_ideas:{q:"You have a free afternoon. Which possibility pulls you in?",a:[
+{label:"A debate, discussion, or cultural event",tags:["culture","historic","city"],next:"q3"},
+{label:"Exploring a town and finding its stories",tags:["culture","historic","europe"],next:"q3"},
+{label:"A creative project with people from different backgrounds",tags:["community","modern","big"],next:"q3"}]},
+q2_build:{q:"Which kind of project would you most enjoy being part of?",a:[
+{label:"Designing a solution to a real-world problem",tags:["technology","modern","community"],next:"q3"},
+{label:"Putting on a performance, exhibition, or event",tags:["culture","busy","city"],next:"q3"},
+{label:"Building something practical with a small team",tags:["small","community","outdoors"],next:"q3"}]},
+q2_impact:{q:"What kind of contribution feels most meaningful?",a:[
+{label:"Working with a local community over time",tags:["community","africa","warm"],next:"q3"},
+{label:"Protecting the environment and learning outdoors",tags:["nature","outdoors","adventure"],next:"q3"},
+{label:"Bringing people together around an issue",tags:["culture","big","busy"],next:"q3"}]},
+q2_independent:{q:"What helps you do your best learning?",a:[
+{label:"Quiet time to think deeply",tags:["nature","small","mountains"],next:"q3"},
+{label:"Being surrounded by curious, ambitious people",tags:["big","busy","city"],next:"q3"},
+{label:"Trying things, making mistakes, and learning by doing",tags:["adventure","outdoors","modern"],next:"q3"}]},
+q3:{q:"When something is difficult, what kind of environment helps you keep going?",a:[
+{label:"A close community where people notice and support each other",tags:["small","community"],next:"q4_people"},
+{label:"A place that pushes me to take initiative",tags:["adventure","modern","outdoors"],next:"q4_initiative"},
+{label:"A lively mix of people and perspectives",tags:["big","busy","city","culture"],next:"q4_mix"},
+{label:"Space and calm to work things out for myself",tags:["nature","small","mountains"],next:"q4_calm"}]},
+q4_people:{q:"What would you hope your house or campus community feels like?",a:[
+{label:"A family of people who look out for one another",tags:["small","community"],next:"q5"},
+{label:"A close team that takes on projects together",tags:["community","adventure"],next:"q5"},
+{label:"A place where different cultures meet naturally",tags:["culture","big","community"],next:"q5"}]},
+q4_initiative:{q:"Which opportunity would you be most excited to try?",a:[
+{label:"An expedition or outdoor challenge",tags:["adventure","outdoors","mountains"],next:"q5"},
+{label:"Starting a project from an idea of my own",tags:["modern","technology","small"],next:"q5"},
+{label:"Taking responsibility in a community initiative",tags:["community","africa","warm"],next:"q5"}]},
+q4_mix:{q:"What kind of energy would you like around you?",a:[
+{label:"A busy international environment with lots happening",tags:["big","busy","city"],next:"q5"},
+{label:"A blend of traditions, languages, and local culture",tags:["culture","historic","asia"],next:"q5"},
+{label:"A lively campus that still feels connected",tags:["community","modern","small"],next:"q5"}]},
+q4_calm:{q:"Where do you imagine feeling most at home?",a:[
+{label:"Somewhere surrounded by mountains or forest",tags:["mountains","nature","outdoors"],next:"q5"},
+{label:"A peaceful place near the sea or a lake",tags:["coast","nature"],next:"q5"},
+{label:"A smaller campus with a strong sense of belonging",tags:["small","community"],next:"q5"}]},
+q5:{q:"Picture an ordinary Sunday. Which setting would make you happiest?",a:[
+{label:"A coastline, water, and open skies",tags:["coast"],next:"q6_coast"},
+{label:"Green hills, mountains, and walking trails",tags:["mountains","nature","outdoors"],next:"q6_highlands"},
+{label:"A city full of food, art, and things to discover",tags:["city","busy","culture"],next:"q6_city"},
+{label:"Warm weather and a close connection to nature",tags:["warm","nature"],next:"q6_tropical"}]},
+q6_coast:{q:"What would you want that coastal setting to bring to your life?",a:[
+{label:"Water-based activities and environmental learning",tags:["coast","adventure","outdoors"],next:"q7"},
+{label:"A calm place to think and recharge",tags:["coast","small","nature"],next:"q7"},
+{label:"A community shaped by its relationship with the sea",tags:["coast","community"],next:"q7"}]},
+q6_highlands:{q:"What appeals to you most about a mountain setting?",a:[
+{label:"Outdoor challenges and exploring nature",tags:["mountains","adventure","outdoors"],next:"q7"},
+{label:"A quieter campus with room to focus",tags:["mountains","small","nature"],next:"q7"},
+{label:"A close community in a distinctive place",tags:["mountains","community","small"],next:"q7"}]},
+q6_city:{q:"What would you most want from being near a city?",a:[
+{label:"Museums, culture, and local history",tags:["city","culture","historic"],next:"q7"},
+{label:"New people, events, and a fast-moving atmosphere",tags:["city","big","busy"],next:"q7"},
+{label:"Opportunities to connect school projects to the wider world",tags:["city","modern","technology"],next:"q7"}]},
+q6_tropical:{q:"What kind of warm-climate experience sounds right?",a:[
+{label:"Nature, biodiversity, and outdoor learning",tags:["warm","nature","outdoors"],next:"q7"},
+{label:"Community life and meaningful local connections",tags:["warm","community","africa"],next:"q7"},
+{label:"An active campus with sport and adventure",tags:["warm","sports","adventure"],next:"q7"}]},
+q7:{q:"Which part of living in another country would excite you most?",a:[
+{label:"Learning a language and becoming part of local life",tags:["culture","community"],next:"q8"},
+{label:"Discovering a completely different landscape",tags:["nature","adventure"],next:"q8"},
+{label:"Being in a global hub with many perspectives",tags:["city","big","asia"],next:"q8"},
+{label:"Understanding history and how communities have changed",tags:["historic","culture","europe"],next:"q8"}]},
+q8:{q:"What balance would suit you best outside lessons?",a:[
+{label:"A full calendar: clubs, sport, events, and people",tags:["busy","sports","big"],next:"q9"},
+{label:"A few deep commitments and time to pursue them",tags:["small","nature","modern"],next:"q9"},
+{label:"Outdoor activities and shared adventures",tags:["outdoors","adventure","nature"],next:"q9"},
+{label:"Creative, cultural, and community activities",tags:["culture","community","city"],next:"q9"}]},
+q9:{q:"At the end of two years, what would you most hope to say?",a:[
+{label:"I became more courageous and independent",tags:["adventure","modern","outdoors"],next:null},
+{label:"I found people and perspectives that changed me",tags:["community","culture","big"],next:null},
+{label:"I learned to live thoughtfully and sustainably",tags:["nature","outdoors","small"],next:null},
+{label:"I built ideas into things that made a difference",tags:["technology","community","modern"],next:null}]}
+};
+let step=0,score=Array(campuses.length).fill(0),currentMatch=null,currentQuestion="q1",path=[];
+function render(){
+const quiz=document.getElementById("quiz"),question=questionBank[currentQuestion];
+quiz.classList.add("is-changing");
+document.getElementById("qnum").textContent=String(step+1).padStart(2,"0")+" / 09 · YOUR JOURNEY";
+document.getElementById("bar").style.width=(step/9*100)+"%";
+document.getElementById("question").textContent=question.q;
+const box=document.getElementById("answers");box.innerHTML="";
+question.a.forEach(option=>{
+const b=document.createElement("button");b.type="button";b.textContent=option.label;
+b.addEventListener("click",()=>{
+b.blur();
+option.tags.forEach(tag=>campuses.forEach((campus,i)=>{if(campus.tags.includes(tag))score[i]+=1.4}));
+path.push(currentQuestion);step++;
+if(option.next){currentQuestion=option.next;render()}else showResult();
+});
+box.appendChild(b);
+});
+requestAnimationFrame(()=>quiz.classList.remove("is-changing"));
+}
 function showResult(){
-let best=Math.max(...score),winners=campuses.filter((c,i)=>score[i]===best);let c=winners[0];currentMatch=c;
+const best=Math.max(...score),winners=campuses.filter((c,i)=>score[i]===best);
+const c=winners[0];currentMatch=c;
 document.getElementById("quiz").classList.add("hidden");
-let r=document.getElementById("result");r.classList.remove("hidden");
-r.innerHTML=`<div class="qnum">Your campus match</div><img src="${c.image}" alt="${c.name} campus"><h2>${c.name}</h2><div class="location">${c.place}</div><p>${winners.length>1?"You have a tie between a few campuses; this is one strong match. ":""}Based on your answers, this campus's overall setting and vibe may suit you. Explore its official site to see the real campus and programmes.</p><a href="${c.url}" target="_blank" rel="noopener">Visit official campus website ↗</a><button class="restart" onclick="restart()">Try again</button>`;
+const r=document.getElementById("result");r.classList.remove("hidden");
+r.innerHTML=`<div class="qnum">YOUR CAMPUS MATCH</div><img src="${c.image}" alt="${c.name} campus"><h2>${c.name}</h2><div class="location">${c.place}</div><p>${winners.length>1?"A few campuses scored closely; this is your strongest match. ":""}Your answers point towards a campus whose setting, community, and opportunities may fit the experience you're looking for. This is a starting point for exploring—not an admissions prediction.</p><a class="campus-link" href="${c.url}" target="_blank" rel="noopener">Explore the campus <span>↗</span></a><button class="restart" onclick="restart()">Take the quiz again</button>`;
 document.getElementById("reviewPanel").classList.remove("hidden");loadReviews();
 document.getElementById("bar").style.width="100%";
 }
-function restart(){step=0;score=Array(campuses.length).fill(0);currentMatch=null;document.getElementById("result").classList.add("hidden");document.getElementById("reviewPanel").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");render()}
+function restart(){
+step=0;score=Array(campuses.length).fill(0);currentMatch=null;currentQuestion="q1";path=[];
+document.getElementById("result").classList.add("hidden");document.getElementById("reviewPanel").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");render();
+}
 async function loadReviews(){
 const list=document.getElementById("reviewsList"),count=document.getElementById("reviewCount");
 list.innerHTML="<p>Loading reviews…</p>";
