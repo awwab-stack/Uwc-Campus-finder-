@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uwccampusfinder.vercel.app/sitemap.xml
