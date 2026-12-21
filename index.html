@@ -116,9 +116,9 @@ body.dark-mode .theme-toggle{background:#222d26;color:#e7d8a7;border-color:#4050
 <main>
 <div class="top"><svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="UWC Campus Finder globe logo"><circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 24c7-8 23-8 30 0M9 24c7 8 23 8 30 0M24 8.5c-5 5-7 10-7 15.5s2 10.5 7 15.5M24 8.5c5 5 7 10 7 15.5s-2 10.5-7 15.5" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M5 31c9 7 29 7 38-8" fill="none" stroke="#b77a5b" stroke-width="2" stroke-linecap="round"/><path d="m38 17 5 1-2 5" fill="none" stroke="#b77a5b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>UWC CAMPUS FINDER <i>· 18 CAMPUSES</i></span></div>
 <h1>Which UWC is<br>right for you?</h1>
-<p>A more thoughtful campus match, shaped by the choices you make along the way.</p>
+<p>No two students are looking for exactly the same thing. Explore the 18 campuses through a few broad questions — there are no right answers, and it is fine not to know yet.</p>
 <section class="panel" id="quiz">
-<div class="qnum" id="qnum">01 / 09 · YOUR JOURNEY</div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="qnum" id="qnum">01 / 05 · YOUR JOURNEY</div><div class="progress"><div class="bar" id="bar"></div></div>
 <h2 id="question"></h2><div class="answers" id="answers"></div>
 </section>
 <section class="panel result hidden" id="result"></section>
@@ -161,79 +161,35 @@ const campuses=[
 {name:"UWC East Africa",place:"Moshi & Arusha, Tanzania",tags:["warm","nature","africa","big","adventure","outdoors","tanzania","kilimanjaro","wildlife","outdoor_education","community_service","two_campuses","local_community"],url:"https://www.uwcea.org/",image:"https://www.uwcea.org/wp-content/uploads/2020/11/Admissions_A.jpg"}
 ];
 const questionBank={
-q1:{q:"What kind of learning makes you lose track of time?",a:[
-{label:"Taking an idea apart, debating it, and seeing it differently",tags:["peacebuilding","arts_culture","multicultural_city"],next:"q2_ideas"},
-{label:"Designing, testing, or building something that could work in real life",tags:["innovation","technology","design_innovation","entrepreneurship"],next:"q2_build"},
-{label:"Working alongside people on a problem that affects their community",tags:["community_service","social_justice","environmental_service","humanitarian"],next:"q2_impact"},
-{label:"Learning by doing: outdoors, through challenge, and reflection",tags:["experiential","outdoor_education","field_learning","outdoor_challenge"],next:"q2_outdoors"}]},
-q2_ideas:{q:"Which kind of conversation would you most want to be part of?",a:[
-{label:"How different societies remember history and rebuild trust",tags:["peacebuilding","post_conflict_dialogue","progressive_history"],next:"q3"},
-{label:"How culture, language, and identity shape the way we see the world",tags:["arts_culture","languages","chinese_culture","japanese_culture"],next:"q3"},
-{label:"How people can change systems rather than just treat symptoms",tags:["systems_change","social_justice","innovation"],next:"q3"}]},
-q2_build:{q:"What would you be most excited to create?",a:[
-{label:"A new product, technology, or social enterprise",tags:["entrepreneurship","technology","innovation"],next:"q3"},
-{label:"A practical sustainability project with measurable impact",tags:["sustainability","environmental_action","biodiversity"],next:"q3"},
-{label:"A creative production that brings different voices together",tags:["arts_culture","multicultural_city","languages"],next:"q3"}]},
-q2_impact:{q:"Where would you most like your service to connect?",a:[
-{label:"With a nearby community over the long term",tags:["community_service","local_community","environmental_service"],next:"q3"},
-{label:"With people affected by conflict, displacement, or inequality",tags:["humanitarian","refugee_support","peacebuilding","social_justice"],next:"q3"},
-{label:"With ecosystems, wildlife, and conservation",tags:["biodiversity","ocean_conservation","wildlife","environmental_action"],next:"q3"}]},
-q2_outdoors:{q:"Which outdoor setting genuinely appeals to you?",a:[
-{label:"Coastlines, boats, and learning from the sea",tags:["marine","ocean_conservation","coastal_wales","mediterranean"],next:"q3"},
-{label:"Mountains, forests, and long hikes",tags:["mountain_setting","rural_hills","nordic","field_learning"],next:"q3"},
-{label:"Warm climates, biodiversity, and tropical landscapes",tags:["tropical","biodiversity","wildlife","kilimanjaro"],next:"q3"}]},
-q3:{q:"What scale of school community would help you thrive?",a:[
-{label:"A close-knit residential community where people know each other well",tags:["small"],avoid:["large_community"],next:"q4_people"},
-{label:"A larger, busy community with many clubs and people to meet",tags:["large_community","global_hub","advanced_facilities"],avoid:["small"],next:"q4_large"},
-{label:"A balance: a close boarding community with access to a wider city or region",tags:["regional_culture","urban","community_service"],next:"q4_balance"}]},
-q4_people:{q:"What would make a small community feel meaningful to you?",a:[
-{label:"Shared responsibility for the environment and daily campus life",tags:["sustainability","eco_campus","environmental_action"],next:"q5"},
-{label:"A strong focus on leadership, self-direction, and trying new things",tags:["leadership","design_innovation","experiential"],next:"q5"},
-{label:"Learning from local people and being involved beyond campus",tags:["local_community","community_service","indigenous_learning"],next:"q5"}]},
-q4_large:{q:"Which part of a larger international school appeals most?",a:[
-{label:"A major international city and its opportunities",tags:["global_hub","singapore","hong_kong","urban"],next:"q5"},
-{label:"A broad programme of sports, arts, and specialist facilities",tags:["advanced_facilities","sports","large_community"],next:"q5"},
-{label:"A multilingual community with lots of different age groups",tags:["multilingual","large_community","global_hub"],next:"q5"}]},
-q4_balance:{q:"What kind of connection to the surrounding area matters most?",a:[
-{label:"A historic town with deep cultural layers",tags:["historic","mostar","duino","maastricht"],next:"q5"},
-{label:"A region where environmental projects are part of everyday life",tags:["biodiversity","sustainability","environmental_service"],next:"q5"},
-{label:"A place where students engage with local issues and communities",tags:["community_service","regional_development","social_justice"],next:"q5"}]},
-q5:{q:"Which location would you be happiest waking up in for two years?",a:[
-{label:"A dramatic coastline or lakeside setting",tags:["coastal_wales","marine","mediterranean","coastal_forest"],next:"q6_coast"},
-{label:"A mountain or forest landscape",tags:["mountain_setting","nordic","rural_hills","montezuma"],next:"q6_mountain"},
-{label:"A city or town where culture is close at hand",tags:["urban","global_hub","multicultural_city","historic"],next:"q6_city"},
-{label:"A warm, tropical environment",tags:["tropical","biodiversity","thailand","latin_america"],next:"q6_tropical"}]},
-q6_coast:{q:"What should a coastal setting add to your experience?",a:[
-{label:"Marine learning, ocean conservation, or water-based activity",tags:["marine","ocean_conservation","field_learning"],next:"q7"},
-{label:"History, architecture, and a strong sense of place",tags:["castle","coastal_heritage","mediterranean","arts_culture"],next:"q7"},
-{label:"A small community surrounded by forests and water",tags:["coastal_forest","intimate_community","local_community"],next:"q7"}]},
-q6_mountain:{q:"What would you want to do with a mountain or forest setting?",a:[
-{label:"Outdoor education, expeditions, and physical challenge",tags:["outdoor_education","outdoor_challenge","nordic","kilimanjaro"],next:"q7"},
-{label:"Explore sustainability and how communities live with nature",tags:["sustainability","eco_campus","rural_hills"],next:"q7"},
-{label:"Study leadership, innovation, and personal growth",tags:["leadership","design_innovation","innovation"],next:"q7"}]},
-q6_city:{q:"What would you most want to explore beyond campus?",a:[
-{label:"A global hub with international connections",tags:["global_hub","singapore","hong_kong"],next:"q7"},
-{label:"History, languages, and dialogue across cultures",tags:["multilingual","arts_culture","peacebuilding","mostar"],next:"q7"},
-{label:"Local service and practical community partnerships",tags:["service_learning","community_service","urban_service"],next:"q7"}]},
-q6_tropical:{q:"What would make a warm-climate campus especially right for you?",a:[
-{label:"Biodiversity, conservation, and environmental projects",tags:["biodiversity","wildlife","environmental_service"],next:"q7"},
-{label:"Sport, wellbeing, and an active campus",tags:["sports","wellbeing","advanced_facilities"],next:"q7"},
-{label:"Community work connected to local needs",tags:["community_service","southern_africa","tanzania"],next:"q7"}]},
-q7:{q:"Which distinctive experience sounds most valuable?",a:[
-{label:"Peacebuilding and understanding a region's complex history",tags:["peacebuilding","post_conflict_dialogue","humanitarian"],next:"q8"},
-{label:"Design thinking, leadership, and student-led initiatives",tags:["leadership","design_innovation","innovation"],next:"q8"},
-{label:"Service learning woven into everyday school life",tags:["service_learning","community_service","urban_service"],next:"q8"},
-{label:"A highly experiential programme that takes learning beyond classrooms",tags:["experiential","systems_change","outdoor_education"],next:"q8"}]},
-q8:{q:"What do you most want your free time to include?",a:[
-{label:"Hiking, expeditions, and outdoor exploration",tags:["outdoor_education","field_learning","mountain_setting"],next:"q9"},
-{label:"Sport, fitness, and an active campus",tags:["sports","wellbeing","advanced_facilities"],next:"q9"},
-{label:"Music, art, theatre, and cultural events",tags:["arts_culture","languages","multicultural_city"],next:"q9"},
-{label:"Building projects and clubs with friends",tags:["innovation","entrepreneurship","leadership"],next:"q9"}]},
-q9:{q:"At the end of your UWC experience, what would feel like the biggest success?",a:[
-{label:"I helped make a lasting difference in a community",tags:["community_service","social_justice","local_community"],next:null},
-{label:"I became a more thoughtful leader and independent thinker",tags:["leadership","design_innovation","intimate_community"],next:null},
-{label:"I understand the world better because I lived somewhere very different",tags:["global_hub","multilingual","regional_culture"],next:null},
-{label:"I learned to turn concern for the planet into real action",tags:["sustainability","biodiversity","environmental_action"],next:null}]}
+q1:{q:"When you imagine your time at UWC, what are you most looking forward to?",a:[
+{label:"Meeting people whose lives and perspectives are different from mine",tags:["multilingual","dialogue","global_hub","multicultural_city"],next:"q2"},
+{label:"Being part of a community and doing something meaningful together",tags:["community_service","local_community","social_justice"],next:"q2"},
+{label:"Trying things I haven't had the chance to try before",tags:["experiential","adventure","leadership","innovation"],next:"q2"},
+{label:"Honestly, a bit of everything",tags:["community","experiential","culture"],next:"q2"},
+{label:"I'm still figuring that out",tags:[],next:"q2"}]},
+q2:{q:"What kind of place do you think you'd feel happiest living and learning in?",a:[
+{label:"Somewhere surrounded by nature",tags:["nature","outdoors","mountains","forest"],next:"q3"},
+{label:"Somewhere near a city, with plenty happening around me",tags:["city","urban","global_hub","busy"],next:"q3"},
+{label:"Somewhere by the sea or a lake",tags:["coast","marine","ocean_conservation"],next:"q3"},
+{label:"I could see myself enjoying different kinds of places",tags:["nature","city","coast"],next:"q3"},
+{label:"Location isn't a big factor for me",tags:[],next:"q3"}]},
+q3:{q:"What sort of community feels most comfortable to you?",a:[
+{label:"A smaller, close-knit community where people get to know each other",tags:["small","intimate_community","community"],next:"q4"},
+{label:"A larger, lively community with lots of people and things going on",tags:["big","large_community","busy","global_hub"],next:"q4"},
+{label:"A mix of both would be ideal",tags:["community","multilingual"],next:"q4"},
+{label:"I don't mind either way",tags:[],next:"q4"}]},
+q4:{q:"How do you usually enjoy learning something new?",a:[
+{label:"Talking things through, asking questions, and hearing different views",tags:["dialogue","arts_culture","multilingual"],next:"q5"},
+{label:"Trying it out, making things, and learning as I go",tags:["experiential","innovation","field_learning"],next:"q5"},
+{label:"Getting involved in something beyond the classroom",tags:["community_service","outdoors","environmental_service"],next:"q5"},
+{label:"It depends on the subject — I like variety",tags:["experiential","culture","community"],next:"q5"},
+{label:"I haven't really thought about it",tags:[],next:"q5"}]},
+q5:{q:"What would you most like to take away from your UWC experience?",a:[
+{label:"A wider view of the world and friendships across cultures",tags:["multilingual","global_hub","dialogue","regional_culture"],next:null},
+{label:"The chance to contribute to something that matters",tags:["community_service","social_justice","sustainability"],next:null},
+{label:"More confidence, independence, and a better sense of who I am",tags:["leadership","experiential","intimate_community"],next:null},
+{label:"New interests, experiences, and memories I can't predict yet",tags:["adventure","culture","sports","arts_culture"],next:null},
+{label:"I'm open to seeing where it takes me",tags:[],next:null}]}
 };
 const featureLabels={"dialogue":"dialogue and cultural exchange","innovation":"innovation and building ideas","community_service":"community service","experiential":"hands-on learning","peacebuilding":"peacebuilding","social_justice":"social justice","biodiversity":"biodiversity","marine":"marine learning","leadership":"leadership","sustainability":"sustainability","urban":"city access","small":"a close-knit community","large_community":"a larger international community","arts_culture":"arts and culture","outdoor_education":"outdoor education"};
 
@@ -241,8 +197,8 @@ let step=0,score=Array(campuses.length).fill(0),currentMatch=null,currentQuestio
 function render(){
 const quiz=document.getElementById("quiz"),question=questionBank[currentQuestion];
 quiz.classList.add("is-changing");
-document.getElementById("qnum").textContent=String(step+1).padStart(2,"0")+" / 09 · YOUR JOURNEY";
-document.getElementById("bar").style.width=(step/9*100)+"%";
+document.getElementById("qnum").textContent=String(step+1).padStart(2,"0")+" / 05 · YOUR JOURNEY";
+document.getElementById("bar").style.width=(step/5*100)+"%";
 document.getElementById("question").textContent=question.q;
 const box=document.getElementById("answers");box.innerHTML="";
 question.a.forEach(option=>{
